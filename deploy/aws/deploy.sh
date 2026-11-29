@@ -18,9 +18,10 @@ fetch() {
 {
   echo "ECR_REGISTRY=$REGISTRY"
   echo "IMAGE_TAG=$TAG"
+  echo "SITE_EMAIL=info@seedrix.co"
   for key in BREVO_API_KEY LEAD_WEBHOOK_URL; do
     val="$(fetch "$key")"
-    [ -n "$val" ] && [ "$val" != "None" ] && echo "$key=$val"
+    if [ -n "$val" ] && [ "$val" != "None" ]; then echo "$key=$val"; fi
   done
 } > .env.new
 mv .env.new .env
