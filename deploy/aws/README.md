@@ -4,6 +4,7 @@
 Visitor → Cloudflare (DNS, TLS, cache) → EC2 ap-south-1 (Mumbai) (Elastic IP)
                                            └─ Docker Compose: web (nginx + built site) → api (Express, leads)
 GitHub push to main → Actions builds images → ECR → SSM runs deploy.sh on the EC2 host
+(The old Docker Hub + VPS workflow was removed on 2026-11-29; AWS is the only deploy target.)
 ```
 
 | Piece | Where |
