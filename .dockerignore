@@ -3,7 +3,8 @@ dist/
 .git/
 .gitignore
 *.md
-scripts/
+scripts/deploy-godaddy.js
 *.zip
 .env
 .env.*
+dist-ssr/
