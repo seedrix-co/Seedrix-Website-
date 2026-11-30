@@ -6,7 +6,7 @@ import { TAGLINE } from "@/data/site";
 /** First-visit intro: the star ignites, the tagline types, the curtain lifts. Once per session. */
 export default function Intro({ onDone }: { onDone: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
-  const [show] = useState(() => !sessionStorage.getItem("seedrix-intro") && !prefersReducedMotion());
+  const [show] = useState(() => typeof window !== "undefined" && !sessionStorage.getItem("seedrix-intro") && !prefersReducedMotion());
 
   useEffect(() => {
     if (!show) { onDone(); return; }
