@@ -11,6 +11,8 @@ services:
     image: chamixth/seedrix-api:latest
     env_file:
       - .env
+    volumes:
+      - ./leads:/app/data
     restart: unless-stopped
 
   umami:
