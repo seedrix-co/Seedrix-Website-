@@ -1,46 +1,52 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
-import Hero from "@/components/Hero";
-import Introduction from "@/components/Introduction";
-import VideoStripeSection from "@/components/VideoStripeSection";
-import WorksShowcase from "@/components/WorksShowcase";
-import LogoLoop from "@/components/LogoLoop";
-import Testimonial from "@/components/Testimonial";
-import Services from "@/components/Services";
-import Process from "@/components/Process";
-import FAQ from "@/components/FAQ";
-import CTA from "@/components/CTA";
+import { ScrollTrigger, scrollToId } from "@/lib/motion";
+import Intro from "@/sections/Intro";
+import Hero, { LogoMarquee } from "@/sections/Hero";
+import Manifesto from "@/sections/Manifesto";
+import Specialties from "@/sections/Specialties";
+import PersonalProof from "@/sections/PersonalProof";
+import CommercialProof from "@/sections/CommercialProof";
+import SystemsMap from "@/sections/SystemsMap";
+import Websites from "@/sections/Websites";
+import { Process, Tools } from "@/sections/Closing";
+import ContactChapter from "@/sections/ContactChapter";
 
+/**
+ * The story, in order:
+ * hook (hero + intent) → why (manifesto) → what (specialties) → proof (personal, corporate,
+ * systems, websites) → how (process) → magnets (tools) → convert (contact).
+ */
 export default function Home() {
-  const location = useLocation();
+  const [ready, setReady] = useState(false);
+  const { hash } = useLocation();
 
-  // When nav "Works" is clicked, scroll to the section. Run after paint so layout is ready.
   useEffect(() => {
-    const hash = location.hash;
-    if (hash !== "#work") return;
-    const id = hash.slice(1);
-    const el = document.getElementById(id);
-    if (!el) return;
-    const timeoutId = window.setTimeout(() => {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, 100);
-    return () => window.clearTimeout(timeoutId);
-  }, [location.pathname, location.hash]);
+    // Pins change page height once media loads; keep triggers accurate.
+    const refresh = () => ScrollTrigger.refresh();
+    window.addEventListener("load", refresh);
+    const t = window.setTimeout(refresh, 1500);
+    return () => { window.removeEventListener("load", refresh); window.clearTimeout(t); };
+  }, []);
+
+  useEffect(() => {
+    if (ready && hash) window.setTimeout(() => scrollToId(hash.slice(1)), 300);
+  }, [ready, hash]);
 
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <Hero />
-      <Introduction />
-      <VideoStripeSection />
-      <section id="work" className="scroll-mt-20">
-        <WorksShowcase />
-      </section>
-      <Testimonial />
-      <Services />
-      <LogoLoop />
+    <>
+      <Intro onDone={() => setReady(true)} />
+      <Hero ready={ready} />
+      <LogoMarquee />
+      <Manifesto />
+      <Specialties />
+      <PersonalProof />
+      <CommercialProof />
+      <SystemsMap />
+      <Websites />
       <Process />
-      <FAQ />
-      <CTA />
-    </main>
+      <Tools />
+      <ContactChapter />
+    </>
   );
 }

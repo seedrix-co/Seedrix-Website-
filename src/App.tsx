@@ -1,33 +1,55 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Link, Route, Routes } from "react-router-dom";
 import Layout from "@/components/Layout";
 import Home from "@/pages/Home";
-import About from "@/pages/About";
-import Contact from "@/pages/Contact";
-import Waitlist from "@/pages/Waitlist";
-import Works from "@/pages/Works";
-import ProjectCaseStudy from "@/pages/ProjectCaseStudy";
-import Asan from "@/pages/Asan";
-import Sanji from "@/pages/Sanji";
-import NotFound from "@/pages/NotFound";
+import BrandKit from "@/pages/BrandKit";
+import Editor from "@/pages/Editor";
+import Profile from "@/pages/Profile";
+import ContactChapter from "@/sections/ContactChapter";
+import { FOUNDER } from "@/data/site";
+
+const SANJI = { name: FOUNDER.name, role: FOUNDER.role, study: FOUNDER.study, email: FOUNDER.email, phone: FOUNDER.phone };
+const ASAN = { name: "Asan Egodagamage", role: "Co-Founder", email: "asan@seedrix.co", phone: "+971 54 317 8016" };
+
+function ContactPage() {
+  return <div className="page-pad"><ContactChapter /></div>;
+}
+
+function NotFound() {
+  return (
+    <section className="page wrap" style={{ minHeight: "70svh" }}>
+      <h1 className="page-title"><span className="thin">This page</span><br />doesn't exist.</h1>
+      <p className="lede">The link may be old. Start from the homepage or tell us what you were looking for.</p>
+      <div className="row-btns">
+        <Link to="/" className="btn btn-mint">Go to the homepage</Link>
+        <Link to="/contact" className="btn btn-ghost">Contact us</Link>
+      </div>
+    </section>
+  );
+}
+
+export function AppRoutes() {
+  return (
+      <Routes>
+        <Route path="/" element={<Layout />}>
+          <Route index element={<Home />} />
+          <Route path="brand-kit" element={<BrandKit />} />
+          <Route path="editor" element={<Editor />} />
+          <Route path="contact" element={<ContactPage />} />
+          <Route path="waitlist" element={<Editor />} />
+          <Route path="works" element={<Home />} />
+          <Route path="about" element={<Home />} />
+          <Route path="sanji" element={<Profile person={SANJI} />} />
+          <Route path="asan" element={<Profile person={ASAN} />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+  );
+}
 
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="about" element={<About />} />
-          <Route path="contact" element={<Contact />} />
-          <Route path="asan" element={<Asan />} />
-          <Route path="asan/" element={<Asan />} />
-          <Route path="sanji" element={<Sanji />} />
-          <Route path="sanji/" element={<Sanji />} />
-          <Route path="waitlist" element={<Waitlist />} />
-          <Route path="works" element={<Works />} />
-          <Route path="work/:slug" element={<ProjectCaseStudy />} />
-        </Route>
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <AppRoutes />
     </BrowserRouter>
   );
 }
