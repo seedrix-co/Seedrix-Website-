@@ -11,6 +11,9 @@ services:
       - ./certs:/etc/nginx/certs:ro
     depends_on:
       - api
+    networks:
+      - default
+      - edge
     restart: unless-stopped
 
   api:
@@ -20,3 +23,8 @@ services:
     volumes:
       - ./leads:/app/data
     restart: unless-stopped
+
+networks:
+  # Shared with /opt/seedrix-learning so nginx can proxy seedrixlearning.ae.
+  edge:
+    external: true

@@ -42,6 +42,7 @@ elif [ ! -s certs/origin.pem ]; then
 fi
 chmod 600 certs/origin.key
 
+docker network inspect edge >/dev/null 2>&1 || docker network create edge
 aws ecr get-login-password --region "$REGION" | docker login --username AWS --password-stdin "$REGISTRY"
 docker compose pull
 docker compose up -d --remove-orphans
